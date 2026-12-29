@@ -12,6 +12,7 @@ import { parseSheet } from "./import/parseSheet";
 import InstrumentViews from "./components/InstrumentViews";
 import DataTools, { exportSong } from "./components/DataTools";
 import { deleteSong, listSongs, saveSong, type Song } from "./storage/songs";
+import About from "./components/About";
 
 const KEYS = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 
@@ -107,7 +108,7 @@ export default function App() {
     </div>
   );
 
-  return (
+    return (
     <>
       <Backdrop />
       <header className="top">
@@ -197,6 +198,13 @@ export default function App() {
             {keyBar}
             <InstrumentViews chords={chords} songKey={toSharp(song.performanceKey)} />
           </>
+        )}
+
+        {tab === "About" && <About onBack={() => setTab("Songbook")} />}
+        {tab === "Songbook" && screen === "list" && (
+          <button className="about-link" onClick={() => { setTab("About"); window.scrollTo(0, 0); }}>
+            About / Credits
+          </button>
         )}
       </main>
       <nav>

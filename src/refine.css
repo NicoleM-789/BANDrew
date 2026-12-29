@@ -41,6 +41,9 @@ nav > button.active:nth-of-type(3) { color:var(--tang); border-color:var(--tang)
 .item.track { display:grid; grid-template-columns:minmax(0,1fr) 34px 40px auto; gap:6px; }
 .track .link { min-height:44px; text-align:left; }
 
+main { padding-bottom:calc(110px + env(safe-area-inset-bottom)); }
+.stage { padding-bottom:20px; }
+.about-link { margin-bottom:12px; }
 @media (min-width:600px) { .albums { grid-template-columns:repeat(auto-fill,170px); gap:24px; } }
 
 /* staff moved into the open space lower down */
@@ -55,3 +58,11 @@ button.new { background:#E9B44C; color:#14232B; }
 
 /* no blank gap when there's no message */
 .muted:empty { display:none; }
+
+.about-link { justify-self:center; background:none; border:0; box-shadow:none; color:var(--soft); font-size:13px; text-decoration:underline; }
+.sleeve { text-align:center; padding:32px 24px; border:6px double #D4AFC1; }
+.sleeve .liner { font:italic 500 16px Fraunces,serif; color:#8A4362; margin:12px 0 0; }
+.sleeve dl { margin:24px 0 0; border-top:1px dashed #8A4362; }
+.sleeve dt { font:700 13px "Space Mono",monospace; color:#23635F; margin-top:16px; }
+.sleeve dd { margin:4px 0 0; }
+
