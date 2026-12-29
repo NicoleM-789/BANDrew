@@ -1,0 +1,4 @@
+.sleeve-menu { background:#1D3039; border:1px solid #354B53; border-top:4px solid #75B5B0; border-radius:4px; padding:12px; }
+.sleeve-menu summary { cursor:pointer; min-height:32px; font-family:Fraunces,serif; }
+.sleeve-menu button { display:block; width:100%; margin-top:8px; text-align:left; }
+.preview img { width:140px; border-radius:3px; }

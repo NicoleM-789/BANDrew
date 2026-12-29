@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ExportMenu, ImportSetlist } from "./Share";
 import Cropper from "./Cropper";
 import { deleteSetlist, listSetlists, saveSetlist, type Setlist, type Song } from "../storage/songs";
 
@@ -15,7 +16,7 @@ function Cover({ list }: { list: Setlist }) {
   );
 }
 
-export default function Setlists({ songs, onOpen }: { songs: Song[]; onOpen: (s: Song) => void }) {
+export default function Setlists({ songs, onOpen, onImported }: { songs: Song[]; onOpen: (s: Song) => void; onImported: () => void }) {
   const [lists, setLists] = useState<Setlist[]>([]);
   const [activeId, setActiveId] = useState("");
   const [query, setQuery] = useState("");
@@ -71,6 +72,7 @@ export default function Setlists({ songs, onOpen }: { songs: Song[]; onOpen: (s:
           <Cropper image={picked} onCancel={() => setPicked(null)}
             onSave={(cover) => { save({ ...active, cover }); setPicked(null); }} />
         )}
+        <ExportMenu key={active.id} list={active} songs={inSet} />
         <div className="sheet">
           {!inSet.length && <p>No songs in this set yet. Add some below.</p>}
           {inSet.map((s, i) => (
@@ -96,7 +98,7 @@ export default function Setlists({ songs, onOpen }: { songs: Song[]; onOpen: (s:
     <>
       <h1>Setlists</h1>
       <input type="search" placeholder="Search setlists" value={query} onChange={(e) => setQuery(e.target.value)} />
-      <div className="row"><button className="lilac" onClick={() => setAdding(!adding)}>+ New setlist</button></div>
+      <div className="row"><button className="lilac" onClick={() => setAdding(!adding)}>+ New setlist</button><ImportSetlist onDone={() => { refresh(); onImported(); }} /></div>
       {adding && (
         <div className="row">
           <input placeholder="Show or jam name" value={name} onChange={(e) => setName(e.target.value)} />

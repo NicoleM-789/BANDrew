@@ -185,7 +185,7 @@ export default function App() {
           </>
         )}
 
-        {tab === "Setlists" && <Setlists songs={songs} onOpen={open} />}
+        {tab === "Setlists" && <Setlists songs={songs} onOpen={open} onImported={refresh} />}
 
         {tab === "Instruments" && (
           <>
