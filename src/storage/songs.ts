@@ -1,12 +1,14 @@
 import { openDB } from "idb";
+import type { Note } from "./notes";
 
 export type Song = {
   id: string;
   title: string;
   artist: string;
-  sheet: string; 
+  sheet: string; // the original text; transposed chords are never saved
   originalKey: string;
   performanceKey: string;
+  notes?: Note[];
 };
 
 export const db = () =>

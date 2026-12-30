@@ -30,7 +30,8 @@ export default function DataTools({ songs, onChange, children }: { songs: Song[]
       const data = /\.json$/i.test(file.name)
         ? parseBackup(text)
         : { songs: [fromChordPro(text, Date.now().toString())], setlists: [] };
-      for (const s of data.songs) await saveSong(s);
+      // an older backup without notes must not wipe the ones saved here
+      for (const s of data.songs) await saveSong({ ...s, notes: s.notes ?? songs.find((x) => x.id === s.id)?.notes });
       for (const l of data.setlists) await saveSetlist(l);
       onChange();
       setMessage(`Imported ${data.songs.length} songs and ${data.setlists.length} setlists`);

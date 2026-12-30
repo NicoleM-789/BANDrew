@@ -13,6 +13,8 @@ import InstrumentViews from "./components/InstrumentViews";
 import DataTools, { exportSong } from "./components/DataTools";
 import { deleteSong, listSongs, saveSong, type Song } from "./storage/songs";
 import About from "./components/About";
+import Notes from "./components/Notes";
+import type { Note } from "./storage/notes";
 
 const KEYS = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 
@@ -57,6 +59,11 @@ export default function App() {
     setSong(newSong());
     setStatus("");
     setScreen("list");
+  };
+  const saveNotes = async (notes: Note[]) => {
+    const stored = songs.find((s) => s.id === song.id);
+    if (stored) { await saveSong({ ...stored, notes }); await refresh(); }
+    setSong((current) => ({ ...current, notes }));
   };
 
   const open = (s: Song) => { setLast(s.id); try { localStorage.setItem("bandrew-last", s.id); } catch { /* optional */ } setSong(s); setStatus(""); setTab("Songbook"); setScreen("view"); };
@@ -159,6 +166,7 @@ export default function App() {
               <button onClick={() => exportSong(song)}>Export .cho</button>
               <button onClick={() => setScreen("list")}>Back</button>
             </div>
+            <Notes key={song.id} notes={song.notes} onChange={saveNotes} />
             <div className="split">
               <aside>
                 {keyBar}
@@ -180,6 +188,7 @@ export default function App() {
               <button className="primary" onClick={save}>Save song</button>
               <button onClick={() => { setSong(songs.find((s) => s.id === song.id) ?? newSong()); setScreen("list"); }}>Cancel</button>
               <button onClick={remove}>Delete</button>
+              <Notes key={song.id} notes={song.notes} onChange={saveNotes} />
               <span className="muted">{status}</span>
             </div>
           </>

@@ -1,4 +1,5 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
+import { hasNotes, validNotes } from "../storage/notes";
 import { db, type Setlist, type Song } from "../storage/songs";
 
 export type Bundle = { setlist: Setlist; songs: Song[] };
@@ -50,7 +51,7 @@ export function readZip(data: Uint8Array): Bundle {
     throw new Error("setlist.json is incomplete");
   const songs: Song[] = m.songs.map((path: string) => {
     const s = json(path);
-    if (!FIELDS.every((f) => typeof s?.[f] === "string")) throw new Error(`${path} is incomplete`);
+    if (!FIELDS.every((f) => typeof s?.[f] === "string") || !validNotes(s.notes)) throw new Error(`${path} is incomplete`);
     return s;
   });
   const type = TYPES[String(m.cover).split(".").pop()!];
@@ -71,7 +72,7 @@ const newId = () => `${Date.now()}${Math.floor(Math.random() * 1e6)}`;
 export function planImport(bundle: Bundle, have: Song[], lists: Setlist[]) {
   const added: Song[] = [];
   const songIds = bundle.songs.map((song) => {
-    const match = [...have, ...added].find((s) => same(s, song));
+    const match = [...have, ...added].find((s) => same(s, song) && hasNotes(s.notes, song.notes));
     if (match) return match.id;
     const copy = { ...song, id: newId() };
     added.push(copy);
