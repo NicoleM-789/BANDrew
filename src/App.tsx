@@ -15,6 +15,7 @@ import { deleteSong, listSongs, saveSong, type Song } from "./storage/songs";
 import About from "./components/About";
 import Notes from "./components/Notes";
 import type { Note } from "./storage/notes";
+import AutoScroll from "./components/AutoScroll";
 
 const KEYS = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 
@@ -100,6 +101,7 @@ export default function App() {
           <button onClick={() => setScreen("view")}>Exit</button>
         </header>
         <ChordSheet song={song} />
+        <AutoScroll />
       </main>
     );
 
