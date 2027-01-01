@@ -13,12 +13,14 @@ export default function About({ onBack }: { onBack: () => void }) {
         </p>
         <p>A rehearsal workspace for small bands: chord sheets, keys, instruments and setlists in one place.</p>
         <dl>
-          <dt>Credits</dt>
-          <dd>Conceived, designed and developed independently, with AI-assisted coding.</dd>
           <dt>Built with</dt>
           <dd>React, TypeScript, Vite and Tonal.js</dd>
           <dt>Your songs</dt>
           <dd>Stored in this browser. Export a backup to keep them safe.</dd>
+          <dt>A note on the music</dt>
+          <dd>
+            BANDrew is a personal music organisation and rehearsal utility. Users are responsible for ensuring they have the rights to content they upload, store or share.
+          </dd>
         </dl>
       </article>
     </>
